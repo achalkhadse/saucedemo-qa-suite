@@ -1,0 +1,47 @@
+name: API Tests
+ 
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+ 
+jobs:
+  newman:
+    runs-on: ubuntu-latest
+ 
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+ 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+ 
+      - name: Install Newman
+        run: |
+          npm install -g newman newman-reporter-html newman-reporter-junit
+ 
+      - name: Run Postman collection
+        run: |
+          newman run postman/saucedemo-collection.json \
+            -e postman/saucedemo-env.json \
+            --reporters cli,html,junit \
+            --reporter-html-export reports/newman-report.html \
+            --reporter-junit-export reports/junit-results.xml
+ 
+      - name: Upload Newman HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: newman-report
+          path: reports/
+ 
+      - name: Upload JUnit results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-results
+          path: reports/junit-results.xml
+ 

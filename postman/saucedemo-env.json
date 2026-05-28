@@ -1,0 +1,47 @@
+{
+  "id": "saucedemo-env-001",
+  "name": "SauceDemo Environment",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "https://www.saucedemo.com",
+      "enabled": true
+    },
+    {
+      "key": "valid_user",
+      "value": "standard_user",
+      "enabled": true
+    },
+    {
+      "key": "valid_pass",
+      "value": "secret_sauce",
+      "enabled": true
+    },
+    {
+      "key": "locked_user",
+      "value": "locked_out_user",
+      "enabled": true
+    },
+    {
+      "key": "product_id",
+      "value": "4",
+      "enabled": true
+    },
+    {
+      "key": "token",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "order_id",
+      "value": "",
+      "enabled": true
+    },
+    {
+      "key": "cart_total",
+      "value": "0",
+      "enabled": true
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}
